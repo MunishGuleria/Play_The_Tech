@@ -3,6 +3,7 @@ import {
   getPlatform,
   CRITERIA,
   VERIFIED_ON_ERP,
+  VERIFIED_ON_OCT23,
   NOT_PUBLISHED,
 } from '../../../lib/platforms.js'
 import { SITE_NAME, absolute } from '../../../lib/site.js'
@@ -33,7 +34,7 @@ const META_DESCRIPTION =
   'Six ERP vendors, five completely different pricing models for AI — bundled, flat-fee, outcomes-based, metered and unpublished. Compared from vendor sources.'
 
 const SUMMARY =
-  'Every ERP vendor now ships AI agents. Almost nobody compares how they charge for them — and the answer differs more than the features do. Oracle bundles it free, Infor charges one flat fee for unlimited use, Epicor bills against outcomes, NetSuite will not say, and SAP publishes no price at all.'
+  'Every ERP vendor now ships AI agents. Almost nobody compares how they charge for them — and the answer differs more than the features do. Oracle bundles it free, Infor charges one flat fee for unlimited use, Epicor bills against outcomes, NetSuite will not say, and SAP lists Joule Base at ₹0.00/month on its India pricing page (USD $0.00/month in the US), with Premium AI and underlying cloud subscriptions carrying separate costs.'
 
 // The five ERP-side commercial models, plus the two existing profiles that
 // complete the set. Slugs resolve to profiles on this site; SAP and Microsoft
@@ -64,13 +65,14 @@ const PRICING_MODELS = [
     slug: 'netsuite-next',
     model: 'Unclear — bundled or metered',
     states:
-      'No consolidated published statement; partner sources report both inclusion and AI Unit metering.',
+      'No consolidated published statement; partner sources report both inclusion and AI Unit metering. Currently available for customers in the US and Canada, with additional countries coming soon in phased releases; several agentic capabilities remain in preview or early access.',
   },
   {
     vendor: 'SAP Joule',
     slug: 'sap-joule',
-    model: NOT_PUBLISHED,
-    states: 'No list price in the capabilities guide; entitlement handled via activation.',
+    model: 'Joule Base bundled (₹0.00 / $0.00)',
+    states:
+      'Official SAP pricing lists Joule Base at ₹0.00/mo on its India pricing page (and USD $0.00/mo in US listings), subject to qualifying SAP cloud subscriptions and integration prerequisites; Premium AI packages and autonomous agents have separate commercial conditions and consume SAP AI Units.',
   },
   {
     vendor: 'Microsoft Dynamics 365 Copilot',
@@ -169,7 +171,7 @@ const VERDICT = [
     who: 'Choose SAP Joule if',
     slug: 'sap-joule',
     detail:
-      'your sellers work inside S/4HANA. Unbeatable inside SAP, invisible outside it — see the full profile for the published capability list.',
+      'your sellers work inside S/4HANA. Joule Base is included at ₹0.00/mo on the India pricing page (USD $0.00/mo in US listings) for qualifying cloud subscriptions, while Premium AI packages and autonomous agents consume metered SAP AI Units, on top of the underlying SAP ERP subscription.',
   },
 ]
 
@@ -185,7 +187,7 @@ const ASK = [
 const FAQ = [
   {
     q: 'Which ERP vendor gives you AI for free?',
-    a: 'Oracle. Oracle states AI Agent Studio for Fusion Applications is "available at no additional cost", and its own Fusion Insider blog states it is "included with your Oracle Fusion Cloud ERP, HCM, SCM, and CX subscription at no additional cost". The caveat is that Oracle publishes no price for the underlying Fusion subscription, so "no additional cost" only becomes meaningful once you have priced the base. Infor is the nearest alternative structurally: one flat fee for unlimited use, with implementation included — but Infor publishes no figure either.',
+    a: 'Oracle and SAP. Oracle includes AI Agent Studio at no additional cost with Fusion Cloud ERP, HCM, SCM and CX subscriptions. SAP officially lists Joule Base at ₹0.00 per month on its India pricing page (and USD $0.00/month on US listings) for customers with qualifying SAP cloud subscriptions, though activation and integration prerequisites apply. Premium AI capabilities consume metered SAP AI Units under separate commercial conditions. In both cases, "free AI" sits on top of an underlying enterprise cloud subscription. Infor is the nearest alternative structurally: one flat fee for unlimited use, with implementation included — but Infor publishes no figure either.',
   },
   {
     q: 'What does outcomes-based ERP AI pricing actually mean?',
@@ -205,7 +207,7 @@ const FAQ = [
   },
   {
     q: 'Is NetSuite Next generally available?',
-    a: 'Not fully. Per Oracle’s phased approach and widely reported partner guidance, rollout began in North America with other regions following through 2026–2027, and several agentic capabilities remain in preview or early access. This matters more than any feature comparison: evaluating NetSuite Next today means evaluating something a large share of customers cannot yet fully use. Confirm availability for your region, your edition and your specific features before it enters a business case.',
+    a: 'Not worldwide. Per official NetSuite release documentation, NetSuite Next is currently available for customers in the United States and Canada, with additional countries coming soon in phased releases. Furthermore, several agentic capabilities remain in preview or early access. Evaluating NetSuite Next today means evaluating something customers outside the US and Canada cannot yet deploy. Confirm availability for your specific country, edition and features before it enters a business case.',
   },
 ]
 
@@ -241,7 +243,7 @@ export const metadata = {
 export default function ErpAiRoundupPage() {
   const erp = getErpPlatforms()
   const matrix = MATRIX_SLUGS.map(getPlatform).filter(Boolean)
-  const verified = new Date(`${VERIFIED_ON_ERP}T00:00:00Z`).toISOString()
+  const verified = new Date(`${VERIFIED_ON_OCT23}T00:00:00Z`).toISOString()
 
   const totalCells = matrix.length * CRITERIA.length
   const publishedCells = matrix.reduce(
@@ -679,6 +681,12 @@ export default function ErpAiRoundupPage() {
                   <a href="/compare/best-ai-sales-platforms-manufacturing-2026">
                     <strong>Best AI Sales Platforms for Manufacturing (2026)</strong> &mdash; the
                     CRM-side half of the same picture, six platforms across nine criteria
+                  </a>
+                </li>
+                <li>
+                  <a href="/compare/oracle-fusion-ai-agents-vs-sap-joule-manufacturing">
+                    <strong>Oracle Fusion AI Agents vs SAP Joule for Manufacturing (2026)</strong> &mdash;
+                    head-to-head evaluation across ERP connectivity, finance agents, and quoting
                   </a>
                 </li>
                 <li>

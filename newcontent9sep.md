@@ -504,15 +504,9 @@ plan a rollout on a partner blog's reading of the bundle.
 
 ## Rollout status
 
-NetSuite Next is **not fully generally available**. Per Oracle's phased approach
-and widely reported partner guidance, rollout began in North America with other
-regions following through 2026–2027, and several agentic capabilities remain in
-preview or early access.
+NetSuite Next is **currently available for customers in the United States and Canada**, with additional countries and regions coming soon in phased releases. Several agentic capabilities remain in preview or early access.
 
-**This matters more than any feature comparison.** Evaluating NetSuite Next today
-means evaluating something a large share of customers cannot yet fully use.
-Confirm availability for your region, your edition and your specific features
-before it enters a business case.
+**This matters more than any feature comparison.** Evaluating NetSuite Next today means evaluating something customers outside the US and Canada cannot yet deploy. Confirm availability for your country, your edition and your specific features before it enters a business case.
 
 ## Data connectivity
 
@@ -562,13 +556,13 @@ as a button press, not a migration.
 - Nothing published on catalogue, quoting, margin or distribution management.
 - Least published capability detail of the four in this cluster.
 
-**Skip it if:** you need certainty this quarter. Much of what makes NetSuite Next
-interesting is not yet generally available where most customers are.
+**Skip it if:** you need certainty this quarter. NetSuite Next is currently available in the US and Canada, with additional countries coming soon in phased releases.
 
 ## Sources
 
-1. Oracle — NetSuite unveils NetSuite Next (7 October 2025) · https://www.oracle.com/apac/news/announcement/sw25-netsuite-launches-netsuite-next-2025-10-07/
-2. Oracle — SuiteAgents and AI Connector Service, announced 7 October 2025 at SuiteWorld (same release)
+1. Oracle NetSuite — NetSuite New Release Information · https://www.netsuite.com/portal/products/newrelease.shtml
+2. Oracle — NetSuite unveils NetSuite Next (7 October 2025) · https://www.oracle.com/apac/news/announcement/sw25-netsuite-launches-netsuite-next-2025-10-07/
+3. Oracle — SuiteAgents and AI Connector Service, announced 7 October 2025 at SuiteWorld (same release)
 
 Rollout timing, AI Unit metering and feature-availability detail are reported by
 partner and trade sources rather than published consolidated by Oracle. Confirm
@@ -603,8 +597,8 @@ list will.
 | **Oracle Fusion** | **Bundled, free** | AI Agent Studio "available at no additional cost", included with the ERP, HCM, SCM and CX subscription |
 | **Infor** | **Flat fee, unlimited use** | Velocity Suite is "one flat fee, no matter where you're starting from" |
 | **Epicor** | **Outcomes-based** (on one agent) | Prism Business Communications billed as "the industry's first ERP AI agent with outcomes-based pricing" |
-| **NetSuite** | **Unclear — bundled or metered** | No consolidated published statement; partner sources report both inclusion and AI Unit metering |
-| **SAP Joule** | **Not published** | No list price in the capabilities guide; entitlement handled via activation |
+| **NetSuite** | **Unclear — bundled or metered** | No consolidated published statement; partner sources report both inclusion and AI Unit metering; phased rollout (North America first, 2026–2027 wider release with preview features) |
+| **SAP Joule** | **Joule Base bundled (₹0.00 / $0.00)** | Joule Base listed at ₹0.00/mo on official SAP India pricing page (USD $0.00/mo on US listings) with required SAP cloud subscription; Premium AI packages on separate commercial terms |
 | **Microsoft Dynamics 365 Copilot** | Per user | See the existing profile |
 
 **Read that table before any feature table.** An AI capability included at no

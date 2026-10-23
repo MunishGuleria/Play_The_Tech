@@ -1,4 +1,4 @@
-import { getBenchmarkPlatforms, CRITERIA, VERIFIED_ON, NOT_PUBLISHED } from '../../../lib/platforms.js'
+import { getBenchmarkPlatforms, CRITERIA, VERIFIED_ON, VERIFIED_ON_OCT23, NOT_PUBLISHED } from '../../../lib/platforms.js'
 import { SITE_NAME, absolute } from '../../../lib/site.js'
 import { longDate, splitAnswer } from '../../../lib/format.js'
 import {
@@ -62,7 +62,7 @@ const VERDICT = [
   {
     who: 'Choose SAP Joule if',
     detail:
-      'your sellers work inside SAP S/4HANA and the questions are about quotations, expiring prices and sales order status. Nothing else here can match an assistant that lives in the ERP itself. Accept that no price is published anywhere in SAP’s capabilities guide.',
+      'your sellers work inside SAP S/4HANA and the questions are about quotations, expiring prices and sales order status. Nothing else here can match an assistant that lives in the ERP itself. Joule Base is included at ₹0.00/mo on the India pricing page (USD $0.00/mo in US listings) for qualifying cloud contracts, with Premium AI metered separately via AI Units on top of the underlying SAP ERP subscription.',
     platform: 'sap-joule',
   },
   {
@@ -138,7 +138,7 @@ export default function ManufacturingBenchmarkPage() {
   // The six this page was written about, not every profile on the site — the
   // prose below counts them out loud. The ERP cluster has its own roundup.
   const platforms = getBenchmarkPlatforms()
-  const verified = new Date(`${VERIFIED_ON}T00:00:00Z`).toISOString()
+  const verified = new Date(`${VERIFIED_ON_OCT23}T00:00:00Z`).toISOString()
 
   // The honesty metric the page leads on: how many of the 54 cells any vendor
   // has actually written down. Computed, not asserted.
@@ -537,6 +537,16 @@ export default function ManufacturingBenchmarkPage() {
                 <li>
                   <a href="/platform">
                     <strong>All platform profiles</strong> &mdash; pricing tables and sources per vendor
+                  </a>
+                </li>
+                <li>
+                  <a href="/compare/erp-ai-platforms-2026">
+                    <strong>ERP AI Platforms (2026)</strong> &mdash; how Oracle, SAP, Infor, Epicor, NetSuite and Microsoft charge for ERP AI
+                  </a>
+                </li>
+                <li>
+                  <a href="/compare/oracle-fusion-ai-agents-vs-sap-joule-manufacturing">
+                    <strong>Oracle Fusion AI Agents vs SAP Joule for Manufacturing (2026)</strong> &mdash; head-to-head ERP comparison
                   </a>
                 </li>
                 <li>

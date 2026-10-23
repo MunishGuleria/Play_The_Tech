@@ -1,12 +1,13 @@
 import { query, POSTS } from '../lib/db.js'
 import { siteUrl } from '../lib/site.js'
 import { getAllIndustries } from '../lib/industries.js'
-import { getAllPlatforms, platformVerifiedOn, VERIFIED_ON, VERIFIED_ON_ERP } from '../lib/platforms.js'
+import { getAllPlatforms, platformVerifiedOn, VERIFIED_ON, VERIFIED_ON_ERP, VERIFIED_ON_OCT23 } from '../lib/platforms.js'
 
 // Static routes under /compare — they take precedence over the DB-driven [slug],
 // so they never appear in the posts query and have to be listed explicitly.
 const MANUFACTURING_BENCHMARK = 'best-ai-sales-platforms-manufacturing-2026'
 const ERP_ROUNDUP = 'erp-ai-platforms-2026'
+const ORACLE_VS_JOULE = 'oracle-fusion-ai-agents-vs-sap-joule-manufacturing'
 
 export const revalidate = 3600
 
@@ -25,7 +26,7 @@ export default async function sitemap() {
   const newest = posts[0]?.updated_at || new Date()
   const industries = getAllIndustries()
   const platforms = getAllPlatforms()
-  const platformsVerified = new Date(`${VERIFIED_ON}T00:00:00Z`)
+  const oct23Verified = new Date(`${VERIFIED_ON_OCT23}T00:00:00Z`)
   const erpVerified = new Date(`${VERIFIED_ON_ERP}T00:00:00Z`)
 
   return [
@@ -39,14 +40,20 @@ export default async function sitemap() {
       priority: 0.9,
     })),
     {
+      url: `${base}/compare/${ORACLE_VS_JOULE}`,
+      lastModified: oct23Verified,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${base}/compare/${MANUFACTURING_BENCHMARK}`,
-      lastModified: platformsVerified,
+      lastModified: oct23Verified,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${base}/compare/${ERP_ROUNDUP}`,
-      lastModified: erpVerified,
+      lastModified: oct23Verified,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
