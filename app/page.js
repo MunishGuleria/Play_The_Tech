@@ -45,6 +45,9 @@ export const metadata = {
 }
 
 async function published() {
+  if (!process.env.DATABASE_URL && !(process.env.POSTGRES_USER && process.env.POSTGRES_HOST && process.env.POSTGRES_DATABASE)) {
+    return []
+  }
   try {
     return await query(
       `SELECT slug, title, type, tool_1, tool_2, summary, content, author, updated_at
@@ -54,7 +57,7 @@ async function published() {
     )
   } catch (err) {
     console.error('home query failed:', err.message)
-    return null
+    return []
   }
 }
 
@@ -212,7 +215,12 @@ export default async function Home() {
     },
   }
 
-  if (posts === null || posts.length === 0) {
+  const dbPosts = posts || []
+  const everything = [...dbPosts, ...staticComparisonCards()].sort(
+    (a, b) => new Date(b.updated_at) - new Date(a.updated_at),
+  )
+
+  if (everything.length === 0) {
     return (
       <>
         <div className="shell">
@@ -228,18 +236,11 @@ export default async function Home() {
     )
   }
 
-  // "Newest comparison" means newest, across both kinds. The lead used to be
-  // hardcoded to posts[0], so a static roundup could never hold the slot however
-  // recent it was — and any edit to an old post promoted it over genuinely new
-  // work. Sort everything together, then take the top.
-  const everything = [...posts, ...staticComparisonCards()].sort(
-    (a, b) => new Date(b.updated_at) - new Date(a.updated_at),
-  )
-  const [lead, ...catalogue] = everything
+  const lead = everything[0]
 
   // Only a database post carries markdown to lift a table out of; a static
   // roundup renders its summary and links through to its own tables.
-  const leadTable = lead.content
+  const leadTable = lead?.content
     ? extractFirstTable(
         renderContent(lead.content, {
           caption: lead.type === 'roundup' ? lead.title : `${lead.tool_1} compared with ${lead.tool_2}`,
@@ -248,16 +249,21 @@ export default async function Home() {
       )
     : null
 
+  // If a lead table exists to feature, the rest of the items populate the catalogue.
+  // Otherwise, all comparisons appear together in the catalogue grid so no article
+  // is isolated into an incomplete, unaligned cardless section.
+  const catalogue = leadTable ? everything.slice(1) : everything
+
   // Platform profiles are the deeper page for a vendor, so they win the link
   // where a name appears both as a compared tool and as a profile.
   const profiles = getAllPlatforms()
   const profileNames = new Set(profiles.map((p) => p.name))
   const tools = [
     ...profiles.map((p) => ({ name: p.name, href: `/platform/${p.slug}` })),
-    ...[...new Set(posts.flatMap((p) => [p.tool_1, p.tool_2]))]
+    ...[...new Set(dbPosts.flatMap((p) => [p.tool_1, p.tool_2]))]
       .filter((t) => t && !profileNames.has(t))
       .map((t) => {
-        const match = posts.find((p) => p.tool_1 === t || p.tool_2 === t)
+        const match = dbPosts.find((p) => p.tool_1 === t || p.tool_2 === t)
         return { name: t, href: `/compare/${match.slug}` }
       }),
   ].sort((a, b) => a.name.localeCompare(b.name))
@@ -284,37 +290,35 @@ export default async function Home() {
           lastUpdated={everything[0].updated_at}
         />
 
-        {/* The sample spread: the newest comparison, printed with its own table. */}
-        <section className="featured" id="comparisons" aria-labelledby="featured-heading" data-reveal>
-          <p className="featured-label">Newest comparison</p>
-          <h2 id="featured-heading">
-            <a href={`/compare/${lead.slug}`}>{lead.title}</a>
-          </h2>
-          <p className="featured-meta">
-            <span>{lead.pair || pairLabel(lead)}</span>
-            {lead.author ? <span>By {lead.author}</span> : null}
-            <span>
-              <time dateTime={isoDate(lead.updated_at)}>{longDate(lead.updated_at)}</time>
-            </span>
-          </p>
-          {lead.summary ? <p className="featured-summary">{lead.summary}</p> : null}
-          {leadTable ? (
-            <>
-              <p className="table-hint mobile-only">Swipe the table to see every column</p>
-              <div className="featured-table" dangerouslySetInnerHTML={{ __html: leadTable }} />
-            </>
-          ) : null}
-          <p className="featured-more">
-            <a href={`/compare/${lead.slug}`}>Read the full comparison and verdict →</a>
-          </p>
-        </section>
+        {/* The sample spread: only rendered when a full comparison table exists to feature */}
+        {leadTable ? (
+          <section className="featured" id="comparisons" aria-labelledby="featured-heading" data-reveal>
+            <p className="featured-label">Newest comparison</p>
+            <h2 id="featured-heading">
+              <a href={`/compare/${lead.slug}`}>{lead.title}</a>
+            </h2>
+            <p className="featured-meta">
+              <span>{lead.pair || pairLabel(lead)}</span>
+              {lead.author ? <span>By {lead.author}</span> : null}
+              <span>
+                <time dateTime={isoDate(lead.updated_at)}>{longDate(lead.updated_at)}</time>
+              </span>
+            </p>
+            {lead.summary ? <p className="featured-summary">{lead.summary}</p> : null}
+            <p className="table-hint mobile-only">Swipe the table to see every column</p>
+            <div className="featured-table" dangerouslySetInnerHTML={{ __html: leadTable }} />
+            <p className="featured-more">
+              <a href={`/compare/${lead.slug}`}>Read the full comparison and verdict →</a>
+            </p>
+          </section>
+        ) : null}
 
         {/* Dedicated Industry Hub Section */}
         <IndustryShowcase />
 
-        {/* More Comparisons Grid */}
+        {/* Comparisons Catalogue Grid: all articles aligned together */}
         {catalogue.length > 0 ? (
-          <section className="home-section" aria-labelledby="all-heading">
+          <section className="home-section" id={leadTable ? undefined : 'comparisons'} aria-labelledby="all-heading">
             <div className="section-head">
               <div>
                 <p className="section-eyebrow">Catalogue</p>
@@ -389,12 +393,18 @@ export default async function Home() {
           </ul>
         </section>
 
-        {/* Methodology Standard */}
+        {/* Platform Evaluation Standard */}
         <Methodology />
       </div>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(site) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(site) }}
+      />
     </>
   )
 }
