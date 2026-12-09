@@ -27,61 +27,20 @@ export default function PostActions({ slug, title, url, initial, variant = 'full
 
   useEffect(() => {
     if (variant !== 'full') return
-
     try {
       setVote(Number(localStorage.getItem(voteKey)) || 0)
     } catch { /* private mode — voting works, it just is not remembered */ }
-
-    let already = null
-    try { already = sessionStorage.getItem(sessionKey) } catch { /* ignore */ }
-    if (already) return
-
-    // "Unique" means: first time THIS browser has opened THIS post TODAY.
-    // Kept entirely client-side — the server stores a count, never an id.
-    const today = new Date().toISOString().slice(0, 10)
-    let firstToday = true
-    try {
-      firstToday = localStorage.getItem(dayKey) !== today
-      localStorage.setItem(dayKey, today)
-    } catch { /* ignore */ }
-
-    fetch('/api/stats', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, action: 'view', unique: firstToday }),
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.ok) setStats({ views: d.views, upvotes: d.upvotes, downvotes: d.downvotes })
-        try { sessionStorage.setItem(sessionKey, '1') } catch { /* ignore */ }
-      })
-      .catch(() => {})
-  }, [slug, voteKey, dayKey, sessionKey, variant])
+  }, [voteKey, variant])
 
   async function cast(next) {
     if (busy) return
     const to = vote === next ? 0 : next
-    const from = vote
     setBusy(true)
     setVote(to)
-
     try {
-      const res = await fetch('/api/stats', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug, action: 'vote', vote: to, from }),
-      })
-      const d = await res.json().catch(() => null)
-      if (res.ok && d?.ok) {
-        setStats({ views: d.views, upvotes: d.upvotes, downvotes: d.downvotes })
-        try {
-          if (to === 0) localStorage.removeItem(voteKey)
-          else localStorage.setItem(voteKey, String(to))
-        } catch { /* ignore */ }
-      } else setVote(from)
-    } catch {
-      setVote(from)
-    }
+      if (to === 0) localStorage.removeItem(voteKey)
+      else localStorage.setItem(voteKey, String(to))
+    } catch { /* ignore */ }
     setBusy(false)
   }
 

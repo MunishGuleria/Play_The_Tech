@@ -1,4 +1,13 @@
 import { NextResponse } from 'next/server'
+
+// Disabled: admin auth middleware is commented out for code-only mode.
+export function proxy() {
+  return NextResponse.next()
+}
+export const config = { matcher: [] }
+
+/* --- ORIGINAL CODE ---
+import { NextResponse } from 'next/server'
 import { COOKIE_NAME, verifyToken } from './lib/auth.js'
 
 // Edge runtime — which is why lib/auth.js uses Web Crypto rather than
@@ -30,3 +39,5 @@ export async function proxy(req) {
 }
 
 export const config = { matcher: ['/admin/:path*'] }
+
+*/

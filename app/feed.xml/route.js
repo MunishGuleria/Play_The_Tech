@@ -1,4 +1,4 @@
-import { query, POSTS } from '../../lib/db.js'
+import { getAllPosts } from '../../lib/posts.js'
 import { SITE_NAME, SITE_DESCRIPTION, absolute } from '../../lib/site.js'
 
 export const revalidate = 900
@@ -11,15 +11,7 @@ function esc(s) {
 
 /** RSS. Feed readers and several indexing pipelines still discover through it. */
 export async function GET() {
-  let posts = []
-  try {
-    posts = await query(
-      `SELECT slug, title, summary, author, updated_at, created_at
-         FROM ${POSTS} WHERE published = TRUE ORDER BY updated_at DESC LIMIT 50`,
-    )
-  } catch (err) {
-    console.error('feed query failed:', err.message)
-  }
+  const posts = getAllPosts().slice(0, 50)
 
   const items = posts.map((p) => `    <item>
       <title>${esc(p.title)}</title>

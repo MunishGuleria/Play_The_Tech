@@ -1,3 +1,12 @@
+// Disabled: Postgres/admin API route is commented out for code-only mode.
+export async function GET() {
+  return Response.json({ error: 'Disabled' }, { status: 404 })
+}
+export async function POST() {
+  return Response.json({ error: 'Disabled' }, { status: 404 })
+}
+
+/* --- ORIGINAL CODE ---
 import { one, POSTS, STATS, VIEWS } from '../../../lib/db.js'
 import { rateLimit, clientIp } from '../../../lib/ratelimit.js'
 
@@ -14,9 +23,9 @@ export const dynamic = 'force-dynamic'
  *
  * These counts are never emitted as Review or AggregateRating schema.
  * GUARDRAILS R6.3 still applies.
- */
+ * /
 
-/** pg hands BIGINT back as a string. Normalise before it reaches the client. */
+/** pg hands BIGINT back as a string. Normalise before it reaches the client. * /
 function numeric(row) {
   return {
     views: Number(row?.views) || 0,
@@ -115,3 +124,5 @@ export async function POST(req) {
     return Response.json({ error: 'Could not record that.' }, { status: 500 })
   }
 }
+
+*/

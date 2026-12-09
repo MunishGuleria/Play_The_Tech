@@ -1,3 +1,5 @@
+// Disabled: commented out for code-only mode (no Postgres / no admin).
+/* --- ORIGINAL CODE ---
 'use client'
 
 import { useState } from 'react'
@@ -86,3 +88,5 @@ export default function LoginForm() {
     </form>
   )
 }
+
+*/

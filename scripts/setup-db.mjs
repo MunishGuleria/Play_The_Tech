@@ -1,3 +1,5 @@
+// Disabled: commented out for code-only mode (no Postgres / no admin).
+/* --- ORIGINAL CODE ---
 #!/usr/bin/env node
 /**
  * Applies schema.sql. Equivalent to `psql "$DATABASE_URL" -f schema.sql`, for
@@ -9,7 +11,7 @@
  * Reads DATABASE_URL, or the five POSTGRES_* parts, from .env.
  * Everything in schema.sql is IF NOT EXISTS / OR REPLACE — running it twice is
  * safe, and it touches only the two playtheTech* tables.
- */
+ * /
 
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -18,7 +20,7 @@ import pg from 'pg'
 const root = process.cwd()
 const checkOnly = process.argv.includes('--check')
 
-/** Minimal .env reader — no dependency, no Node version flag needed. */
+/** Minimal .env reader — no dependency, no Node version flag needed. * /
 async function loadEnv() {
   let text
   try {
@@ -107,3 +109,5 @@ main().catch((err) => {
   console.error(`\nfailed: ${err.message}`)
   process.exit(1)
 })
+
+*/

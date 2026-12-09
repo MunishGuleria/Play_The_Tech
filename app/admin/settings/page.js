@@ -1,3 +1,11 @@
+import { notFound } from 'next/navigation'
+
+// Disabled: admin section is commented out for code-only mode.
+export default function DisabledAdminPage() {
+  notFound()
+}
+
+/* --- ORIGINAL CODE ---
 import { currentEmail, readSettings } from '../../../lib/credentials.js'
 import SettingsForm from './SettingsForm.js'
 import { requireAdmin } from '../../../lib/session.js'
@@ -84,3 +92,5 @@ export default async function SettingsPage() {
     </div>
   )
 }
+
+*/

@@ -1,63 +1,16 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { notFound } from 'next/navigation'
-import { one, query, POSTS, STATS } from '../../../lib/db.js'
+import { getAllPosts, getPostBySlug, getRelatedPosts } from '../../../lib/posts.js'
 import { longDate, isoDate } from '../../../lib/format.js'
-import { renderContent, toPlainText, extractLinks } from '../../../lib/markdown.js'
+import { toPlainText } from '../../../lib/markdown.js'
 import { SITE_NAME, absolute } from '../../../lib/site.js'
 import PostActions from '../../../components/PostActions.js'
 
-
-// Server component throughout. No 'use client' on this file or anything it
-// renders — most AI crawlers do not execute JavaScript, and the table is the
-// whole point of the page. GUARDRAILS R7.1, R7.2.
-// ISR rather than force-dynamic: see app/page.js. The vote and view counts
-// rendered here are a starting value that PostActions refreshes client-side, so
-// serving them from cache costs nothing.
 export const revalidate = 300
 
-/** Prerender every published comparison at build time; a post published after
- *  the build is rendered on first visit and then cached the same way. If the
- *  database is unreachable during a build, an empty list keeps the build green
- *  and ISR fills the pages in on demand. */
-export async function generateStaticParams() {
-  try {
-    const rows = await query(`SELECT slug FROM ${POSTS} WHERE published = TRUE`)
-    return rows.map((r) => ({ slug: r.slug }))
-  } catch (err) {
-    console.error('generateStaticParams failed:', err.message)
-    return []
-  }
-}
-
-async function getPost(slug) {
-  return one(
-    `SELECT id, slug, title, type, tool_1, tool_2, website_1, website_2,
-            link_1, link_2, summary, content, author, created_at, updated_at
-       FROM ${POSTS}
-      WHERE slug = $1 AND published = TRUE`,
-    [slug],
-  )
-}
-
-/** Other comparisons, ones sharing a tool first. Internal links are how a small
- *  site gets crawled properly and how a reader finds the next page. */
-async function getRelated(post) {
-  try {
-    return await query(
-      `SELECT slug, title, type, tool_1, tool_2, summary
-         FROM ${POSTS}
-        WHERE published = TRUE AND slug <> $1
-        ORDER BY
-          (tool_1 IN ($2, $3) OR tool_2 IN ($2, $3)) DESC,
-          updated_at DESC
-        LIMIT 3`,
-      [post.slug, post.tool_1, post.tool_2],
-    )
-  } catch (err) {
-    console.error('related query failed:', err.message)
-    return []
-  }
+export function generateStaticParams() {
+  return getAllPosts().map((p) => ({ slug: p.slug }))
 }
 
 const KNOWN_IMAGES = new Set([
@@ -117,7 +70,7 @@ export function getPostSeoMetadata(post) {
     }
   }
 
-  let description = post.summary || toPlainText(post.content, 150)
+  let description = post.summary || toPlainText(post.html, 150)
   if (description.length > 155) {
     const firstSentence = description.split(/(?<=[.!?])\s+/)[0]
     if (firstSentence && firstSentence.length >= 100 && firstSentence.length <= 155) {
@@ -134,7 +87,7 @@ export function getPostSeoMetadata(post) {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const post = await getPost(slug).catch(() => null)
+  const post = getPostBySlug(slug)
   if (!post) return { title: 'Page not found', robots: { index: false, follow: false } }
 
   const url = absolute(`/compare/${post.slug}`)
@@ -181,28 +134,12 @@ export async function generateMetadata({ params }) {
 
 export default async function ComparePage({ params }) {
   const { slug } = await params
-
-  let post
-  try {
-    post = await getPost(slug)
-  } catch (err) {
-    console.error('post query failed:', err.message)
-    throw err
-  }
+  const post = getPostBySlug(slug)
   if (!post) notFound() // a real 404 status, not a 200 with an apology on it
 
   const url = absolute(`/compare/${post.slug}`)
-  const { html, opensWithHeading, headings, faq } = renderContent(post.content, {
-    caption: post.type === 'roundup' ? post.title : `${post.tool_1} compared with ${post.tool_2}`,
-    verifiedFallback: post.updated_at,
-  })
-  const related = await getRelated(post)
-
-  // LEFT JOIN so a post nobody has opened yet still renders zeroes.
-  const stats = (await one(
-    `SELECT views, upvotes, downvotes FROM ${STATS} WHERE post_id = $1`,
-    [post.id],
-  ).catch(() => null)) || { views: 0, upvotes: 0, downvotes: 0 }
+  const { html, opensWithHeading, headings, faq = [], alsoCited = [] } = post
+  const related = getRelatedPosts(post)
 
   const sources = [
     { n: 1, tool: post.tool_1, site: post.website_1, href: post.link_1 },
@@ -210,11 +147,6 @@ export default async function ComparePage({ params }) {
   ].filter((s) => s.href)
 
   const sections = headings.filter((h) => h.depth === 2)
-
-  // Vendors cited in the body but not carried in link_1 / link_2. A roundup can
-  // discuss seven tools while the schema holds only two links; every vendor
-  // named gets listed, which is the same treatment for all of them (R1.3).
-  const alsoCited = extractLinks(html, [post.link_1, post.link_2])
 
   const seo = getPostSeoMetadata(post)
 

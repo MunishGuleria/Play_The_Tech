@@ -1,3 +1,12 @@
+// Disabled: Postgres/admin API route is commented out for code-only mode.
+export async function GET() {
+  return Response.json({ error: 'Disabled' }, { status: 404 })
+}
+export async function POST() {
+  return Response.json({ error: 'Disabled' }, { status: 404 })
+}
+
+/* --- ORIGINAL CODE ---
 import { one, SETTINGS } from '../../../lib/db.js'
 import { requireSession } from '../../../lib/session.js'
 import { hashPassword } from '../../../lib/auth.js'
@@ -67,3 +76,5 @@ export async function POST(req) {
     return Response.json({ errors: ['Could not save that. Nothing was changed.'] }, { status: 500 })
   }
 }
+
+*/

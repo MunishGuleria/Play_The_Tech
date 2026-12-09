@@ -1,6 +1,6 @@
-import { query, POSTS } from '../lib/db.js'
+import { getAllPosts } from '../lib/posts.js'
 import { longDate, isoDate } from '../lib/format.js'
-import { renderContent, extractFirstTable } from '../lib/markdown.js'
+import { extractFirstTable } from '../lib/markdown.js'
 import { SITE_NAME, SITE_DESCRIPTION, CONTACT_EMAIL, absolute } from '../lib/site.js'
 import { getAllIndustries } from '../lib/industries.js'
 import { getAllPlatforms } from '../lib/platforms.js'
@@ -45,20 +45,7 @@ export const metadata = {
 }
 
 async function published() {
-  if (!process.env.DATABASE_URL && !(process.env.POSTGRES_USER && process.env.POSTGRES_HOST && process.env.POSTGRES_DATABASE)) {
-    return []
-  }
-  try {
-    return await query(
-      `SELECT slug, title, type, tool_1, tool_2, summary, content, author, updated_at
-         FROM ${POSTS}
-        WHERE published = TRUE
-        ORDER BY updated_at DESC`,
-    )
-  } catch (err) {
-    console.error('home query failed:', err.message)
-    return []
-  }
+  return getAllPosts()
 }
 
 const pairLabel = (p) => (p.type === 'roundup' ? 'Multi-tool roundup' : `${p.tool_1} vs ${p.tool_2}`)
@@ -238,15 +225,8 @@ export default async function Home() {
 
   const lead = everything[0]
 
-  // Only a database post carries markdown to lift a table out of; a static
-  // roundup renders its summary and links through to its own tables.
-  const leadTable = lead?.content
-    ? extractFirstTable(
-        renderContent(lead.content, {
-          caption: lead.type === 'roundup' ? lead.title : `${lead.tool_1} compared with ${lead.tool_2}`,
-          verifiedFallback: lead.updated_at,
-        }).html,
-      )
+  const leadTable = lead?.html
+    ? extractFirstTable(lead.html)
     : null
 
   // If a lead table exists to feature, the rest of the items populate the catalogue.

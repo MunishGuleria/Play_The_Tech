@@ -1,10 +1,10 @@
-import { query, POSTS } from '../lib/db.js'
+import { getAllPosts } from '../lib/posts.js'
 import { siteUrl } from '../lib/site.js'
 import { getAllIndustries } from '../lib/industries.js'
 import { getAllPlatforms, platformVerifiedOn, VERIFIED_ON, VERIFIED_ON_ERP, VERIFIED_ON_OCT23, VERIFIED_ON_NOV03 } from '../lib/platforms.js'
 
 // Static routes under /compare — they take precedence over the DB-driven [slug],
-// so they never appear in the posts query and have to be listed explicitly.
+// so they never appear in the posts list and have to be listed explicitly.
 const MANUFACTURING_BENCHMARK = 'best-ai-sales-platforms-manufacturing-2026'
 const ERP_ROUNDUP = 'erp-ai-platforms-2026'
 const ORACLE_VS_JOULE = 'oracle-fusion-ai-agents-vs-sap-joule-manufacturing'
@@ -12,17 +12,10 @@ const N8N_VS_ZAPIER = 'n8n-vs-zapier-ai-workflows'
 
 export const revalidate = 3600
 
-// Published posts, industry hubs, and the home page. /admin, /api, and /request stay out.
+// Published posts, industry hubs, and the home page. /request stays out.
 export default async function sitemap() {
   const base = siteUrl()
-  let posts = []
-  try {
-    posts = await query(
-      `SELECT slug, updated_at FROM ${POSTS} WHERE published = TRUE ORDER BY updated_at DESC`,
-    )
-  } catch (err) {
-    console.error('sitemap query failed:', err.message)
-  }
+  const posts = getAllPosts()
 
   const newest = posts[0]?.updated_at || new Date()
   const industries = getAllIndustries()

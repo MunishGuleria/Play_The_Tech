@@ -1,3 +1,5 @@
+// Disabled: commented out for code-only mode (no Postgres / no admin).
+/* --- ORIGINAL CODE ---
 'use client'
 
 import { useRef, useState } from 'react'
@@ -239,3 +241,5 @@ export default function PostForm({ post }) {
     </form>
   )
 }
+
+*/

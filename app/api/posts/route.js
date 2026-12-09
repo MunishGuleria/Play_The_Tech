@@ -1,3 +1,12 @@
+// Disabled: Postgres/admin API route is commented out for code-only mode.
+export async function GET() {
+  return Response.json({ error: 'Disabled' }, { status: 404 })
+}
+export async function POST() {
+  return Response.json({ error: 'Disabled' }, { status: 404 })
+}
+
+/* --- ORIGINAL CODE ---
 import { revalidatePath } from 'next/cache'
 import { query, one, POSTS } from '../../../lib/db.js'
 import { requireSession } from '../../../lib/session.js'
@@ -9,7 +18,7 @@ import { validatePost } from '../../../lib/validate.js'
  * this only marks the paths — the rebuild happens on the next visit.
  * Slugs are passed in because an edit can rename one, and the page under the
  * old address has to go too.
- */
+ * /
 function publishedPagesChanged(...slugs) {
   revalidatePath('/')
   revalidatePath('/sitemap.xml')
@@ -106,7 +115,7 @@ export async function GET(req) {
   return Response.json({ post: row })
 }
 
-/** Toggle published without opening the editor. */
+/** Toggle published without opening the editor. * /
 export async function PATCH(req) {
   const { denied } = await requireSession()
   if (denied) return denied
@@ -139,7 +148,7 @@ export async function PATCH(req) {
  * Permanent. The stats row goes with it via ON DELETE CASCADE.
  * Requires the exact slug as confirmation, so a mis-aimed id cannot quietly
  * destroy the wrong post.
- */
+ * /
 export async function DELETE(req) {
   const { denied } = await requireSession()
   if (denied) return denied
@@ -165,3 +174,5 @@ export async function DELETE(req) {
   publishedPagesChanged(existing.slug)
   return Response.json({ ok: true, deleted: existing.slug })
 }
+
+*/

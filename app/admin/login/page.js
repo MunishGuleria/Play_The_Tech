@@ -1,3 +1,11 @@
+import { notFound } from 'next/navigation'
+
+// Disabled: admin section is commented out for code-only mode.
+export default function DisabledAdminPage() {
+  notFound()
+}
+
+/* --- ORIGINAL CODE ---
 import { LogoMark } from '../../../components/Logo.js'
 import LoginForm from './LoginForm.js'
 
@@ -29,3 +37,5 @@ export default function LoginPage() {
     </div>
   )
 }
+
+*/

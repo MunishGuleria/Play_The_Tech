@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { one, POSTS } from '../../../lib/db.js'
+import { getPostBySlug } from '../../../lib/posts.js'
 
 export const runtime = 'nodejs'
 export const size = { width: 1200, height: 630 }
@@ -7,15 +7,7 @@ export const contentType = 'image/png'
 
 export default async function Image({ params }) {
   const { slug } = await params
-  let post = null
-  try {
-    post = await one(
-      `SELECT title, type, tool_1, tool_2, summary, updated_at
-         FROM ${POSTS}
-        WHERE slug = $1 AND published = TRUE`,
-      [slug]
-    )
-  } catch {}
+  const post = getPostBySlug(slug)
 
   const title = post?.title || 'B2B Software & AI Sales Agent Comparison'
   const tools = post?.type === 'roundup'

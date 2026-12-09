@@ -1,3 +1,11 @@
+import { notFound } from 'next/navigation'
+
+// Disabled: admin section is commented out for code-only mode.
+export default function DisabledAdminPage() {
+  notFound()
+}
+
+/* --- ORIGINAL CODE ---
 import { one, POSTS } from '../../../lib/db.js'
 import { requireAdmin } from '../../../lib/session.js'
 import PostForm from './PostForm.js'
@@ -47,3 +55,5 @@ export default async function NewPostPage({ searchParams }) {
     </div>
   )
 }
+
+*/

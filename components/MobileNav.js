@@ -64,8 +64,6 @@ export default function MobileNav() {
   const isActive = (href) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 
-  const isAdmin = pathname?.startsWith('/admin')
-
   return (
     <>
       <button
@@ -125,109 +123,65 @@ export default function MobileNav() {
             </div>
 
             <nav className="m-drawer-body" aria-label="Mobile">
-              {isAdmin ? (
-                <section className="m-nav-group">
-                  <p className="m-nav-heading">Editor Management</p>
+              <section className="m-nav-group">
+                <p className="m-nav-heading">Browse</p>
+                {BROWSE.map((item, i) => (
                   <DrawerLink
-                    item={{ href: '/admin', name: 'Dashboard', note: 'Traffic & posts manager', icon: 'analytics' }}
-                    index={0}
-                    active={isActive('/admin')}
+                    key={item.href + item.name}
+                    item={item}
+                    index={i}
+                    active={isActive(item.href)}
                     onNavigate={closeDrawer}
                   />
-                  <DrawerLink
-                    item={{ href: '/admin/new', name: 'New Comparison', note: 'Create or edit benchmark', icon: 'versus' }}
-                    index={1}
-                    active={isActive('/admin/new')}
-                    onNavigate={closeDrawer}
-                  />
-                  <DrawerLink
-                    item={{ href: '/admin/settings', name: 'Sign-in Settings', note: 'Credentials & security', icon: 'services' }}
-                    index={2}
-                    active={isActive('/admin/settings')}
-                    onNavigate={closeDrawer}
-                  />
-                  <DrawerLink
-                    item={{ href: '/', name: 'View Live Site ↗', note: 'Open public website', icon: 'home' }}
-                    index={3}
-                    active={false}
-                    onNavigate={closeDrawer}
-                  />
-                  <DrawerLink
-                    item={{ href: '/api/logout', name: 'Sign Out', note: 'End editor session', icon: 'target' }}
-                    index={4}
-                    active={false}
-                    onNavigate={closeDrawer}
-                  />
-                </section>
-              ) : (
-                <>
-                  <section className="m-nav-group">
-                    <p className="m-nav-heading">Browse</p>
-                    {BROWSE.map((item, i) => (
-                      <DrawerLink
-                        key={item.href + item.name}
-                        item={item}
-                        index={i}
-                        active={isActive(item.href)}
-                        onNavigate={closeDrawer}
-                      />
-                    ))}
-                  </section>
+                ))}
+              </section>
 
-                  <section className="m-nav-group">
-                    <p className="m-nav-heading">Industry benchmark guides</p>
-                    {INDUSTRIES.map((ind, i) => (
-                      <DrawerLink
-                        key={ind.href}
-                        item={{ ...ind, note: `Top pick: ${ind.pick}` }}
-                        index={i + BROWSE.length}
-                        active={isActive(ind.href)}
-                        onNavigate={closeDrawer}
-                      />
-                    ))}
-                  </section>
+              <section className="m-nav-group">
+                <p className="m-nav-heading">Industry benchmark guides</p>
+                {INDUSTRIES.map((ind, i) => (
+                  <DrawerLink
+                    key={ind.href}
+                    item={{ ...ind, note: `Top pick: ${ind.pick}` }}
+                    index={i + BROWSE.length}
+                    active={isActive(ind.href)}
+                    onNavigate={closeDrawer}
+                  />
+                ))}
+              </section>
 
-                  <section className="m-nav-group">
-                    <p className="m-nav-heading">Platform profiles (6)</p>
-                    {PLATFORMS.map((p, i) => (
-                      <DrawerLink
-                        key={p.href}
-                        item={p}
-                        index={i + BROWSE.length + INDUSTRIES.length}
-                        active={isActive(p.href)}
-                        onNavigate={closeDrawer}
-                      />
-                    ))}
-                  </section>
+              <section className="m-nav-group">
+                <p className="m-nav-heading">Platform profiles (6)</p>
+                {PLATFORMS.map((p, i) => (
+                  <DrawerLink
+                    key={p.href}
+                    item={p}
+                    index={i + BROWSE.length + INDUSTRIES.length}
+                    active={isActive(p.href)}
+                    onNavigate={closeDrawer}
+                  />
+                ))}
+              </section>
 
-                  <section className="m-nav-group">
-                    <p className="m-nav-heading">Head-to-head &amp; rankings</p>
-                    {COMPARISONS.map((c, i) => (
-                      <DrawerLink
-                        key={c.href}
-                        item={c}
-                        index={i + BROWSE.length + INDUSTRIES.length + PLATFORMS.length}
-                        active={isActive(c.href)}
-                        onNavigate={closeDrawer}
-                      />
-                    ))}
-                  </section>
-                </>
-              )}
+              <section className="m-nav-group">
+                <p className="m-nav-heading">Head-to-head &amp; rankings</p>
+                {COMPARISONS.map((c, i) => (
+                  <DrawerLink
+                    key={c.href}
+                    item={c}
+                    index={i + BROWSE.length + INDUSTRIES.length + PLATFORMS.length}
+                    active={isActive(c.href)}
+                    onNavigate={closeDrawer}
+                  />
+                ))}
+              </section>
             </nav>
 
             <div className="m-drawer-foot">
-              {isAdmin ? (
-                <a className="m-drawer-cta" href="/admin/new" onClick={closeDrawer}>
-                  + New Comparison Post
-                </a>
-              ) : (
-                <a className="m-drawer-cta" href="/request" onClick={closeDrawer}>
-                  Request a custom comparison
-                </a>
-              )}
+              <a className="m-drawer-cta" href="/request" onClick={closeDrawer}>
+                Request a custom comparison
+              </a>
               <p className="m-drawer-fine">
-                {isAdmin ? 'playthetech Editorial Management' : 'AI Software & Sales Agent Comparisons'}
+                AI Software &amp; Sales Agent Comparisons
               </p>
             </div>
           </div>

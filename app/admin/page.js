@@ -1,3 +1,11 @@
+import { notFound } from 'next/navigation'
+
+// Disabled: admin section is commented out for code-only mode.
+export default function DisabledAdminPage() {
+  notFound()
+}
+
+/* --- ORIGINAL CODE ---
 import { query, POSTS, REQUESTS, STATS, VIEWS } from '../../lib/db.js'
 import { shortDate } from '../../lib/format.js'
 import { REQUEST_STATUSES } from '../../lib/validate.js'
@@ -117,7 +125,7 @@ export default async function AdminPage({ searchParams }) {
                 {posts.map((p) => (
                   <tr key={p.id}>
                     {/* Title, pair, state and date are one identity — one cell,
-                        not four columns to scan across. */}
+                        not four columns to scan across. * /}
                     <th scope="row" className="wrap">
                       <span className="post-cell">
                         <span className="post-title">{p.title}</span>
@@ -227,3 +235,5 @@ export default async function AdminPage({ searchParams }) {
     </div>
   )
 }
+
+*/

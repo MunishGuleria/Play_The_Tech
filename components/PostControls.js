@@ -1,9 +1,11 @@
+// Disabled: commented out for code-only mode (no Postgres / no admin).
+/* --- ORIGINAL CODE ---
 'use client'
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-/** Publish toggle and delete, inline in the admin posts list. */
+/** Publish toggle and delete, inline in the admin posts list. * /
 export default function PostControls({ id, slug, title, published }) {
   const router = useRouter()
   const [live, setLive] = useState(published)
@@ -76,3 +78,5 @@ export default function PostControls({ id, slug, title, published }) {
     </span>
   )
 }
+
+*/
