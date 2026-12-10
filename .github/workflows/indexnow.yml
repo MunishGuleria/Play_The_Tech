@@ -11,7 +11,8 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
-       github.event.deployment.environment == 'Production')
+       (contains(github.event.deployment.environment, 'Production') ||
+        contains(github.event.deployment.environment, 'production')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
