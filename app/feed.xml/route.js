@@ -1,4 +1,5 @@
 import { getAllPosts } from '../../lib/posts.js'
+import { STATIC_COMPARISONS } from '../../lib/static-comparisons.js'
 import { SITE_NAME, SITE_DESCRIPTION, absolute } from '../../lib/site.js'
 
 export const revalidate = 900
@@ -11,7 +12,17 @@ function esc(s) {
 
 /** RSS. Feed readers and several indexing pipelines still discover through it. */
 export async function GET() {
-  const posts = getAllPosts().slice(0, 50)
+  const staticItems = STATIC_COMPARISONS.map((c) => ({
+    slug: c.slug,
+    title: c.title,
+    summary: c.summary,
+    created_at: `${c.updated_at}T00:00:00Z`,
+    updated_at: `${c.updated_at}T00:00:00Z`,
+  }))
+
+  const posts = [...getAllPosts(), ...staticItems]
+    .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+    .slice(0, 50)
 
   const items = posts.map((p) => `    <item>
       <title>${esc(p.title)}</title>

@@ -150,7 +150,7 @@ export default function MobileNav() {
               </section>
 
               <section className="m-nav-group">
-                <p className="m-nav-heading">Platform profiles (6)</p>
+                <p className="m-nav-heading">Platform profiles ({PLATFORMS.length})</p>
                 {PLATFORMS.map((p, i) => (
                   <DrawerLink
                     key={p.href}

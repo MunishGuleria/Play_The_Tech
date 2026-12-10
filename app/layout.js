@@ -53,7 +53,7 @@ export const metadata = {
   openGraph: {
     siteName: SITE_NAME,
     type: 'website',
-    locale: 'en_GB',
+    locale: 'en_US',
     title: `${SITE_NAME} — AI & B2B Software Comparisons`,
     description: SITE_DESCRIPTION,
     url: siteUrl(),

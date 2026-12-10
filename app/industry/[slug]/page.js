@@ -84,8 +84,8 @@ export default async function IndustryPage({ params }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
-      { '@type': 'ListItem', position: 2, name: 'Industry Guides', item: absolute('/#industries') },
-      { '@type': 'ListItem', position: 3, name: ind.title, item: url },
+      { '@type': 'ListItem', position: 2, name: 'Industry Benchmarks', item: absolute('/industry') },
+      { '@type': 'ListItem', position: 3, name: ind.shortName, item: url },
     ],
   }
 

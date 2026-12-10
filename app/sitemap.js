@@ -1,4 +1,5 @@
 import { getAllPosts } from '../lib/posts.js'
+import { STATIC_COMPARISONS } from '../lib/static-comparisons.js'
 import { siteUrl } from '../lib/site.js'
 import { getAllIndustries } from '../lib/industries.js'
 import { getAllPlatforms, platformVerifiedOn, VERIFIED_ON, VERIFIED_ON_ERP, VERIFIED_ON_OCT23, VERIFIED_ON_NOV03 } from '../lib/platforms.js'
@@ -17,7 +18,11 @@ export default async function sitemap() {
   const base = siteUrl()
   const posts = getAllPosts()
 
-  const newest = posts[0]?.updated_at || new Date()
+  const allDates = [
+    ...posts.map((p) => new Date(p.updated_at).getTime()),
+    ...STATIC_COMPARISONS.map((c) => new Date(`${c.updated_at}T00:00:00Z`).getTime()),
+  ].filter(Number.isFinite)
+  const newest = allDates.length ? new Date(Math.max(...allDates)) : new Date()
   const industries = getAllIndustries()
   const platforms = getAllPlatforms()
   const oct23Verified = new Date(`${VERIFIED_ON_OCT23}T00:00:00Z`)

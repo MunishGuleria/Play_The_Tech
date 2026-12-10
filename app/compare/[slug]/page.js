@@ -179,13 +179,14 @@ export default async function ComparePage({ params }) {
     // No Review or AggregateRating, ever. GUARDRAILS R6.3.
   }
 
+  const crumbLabel = post.type === 'roundup' ? 'AI Sales Agents 2026' : `${post.tool_1} vs ${post.tool_2}`
   const crumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
       { '@type': 'ListItem', position: 2, name: 'Comparisons', item: absolute('/#comparisons') },
-      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+      { '@type': 'ListItem', position: 3, name: crumbLabel, item: url },
     ],
   }
 
@@ -210,8 +211,8 @@ export default async function ComparePage({ params }) {
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/">Comparisons</a></li>
-              <li aria-current="page">{post.type === 'roundup' ? 'AI Sales Agents 2026' : `${post.tool_1} vs ${post.tool_2}`}</li>
+              <li><a href="/#comparisons">Comparisons</a></li>
+              <li aria-current="page">{crumbLabel}</li>
             </ol>
           </nav>
 

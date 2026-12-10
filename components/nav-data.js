@@ -124,6 +124,18 @@ export const BROWSE = [
 
 export const COMPARISONS = [
   {
+    href: '/compare/n8n-vs-zapier-ai-workflows',
+    name: 'n8n vs Zapier (AI Workflows)',
+    note: 'Pricing, agents & control',
+    icon: 'versus',
+  },
+  {
+    href: '/compare/oracle-fusion-ai-agents-vs-sap-joule-manufacturing',
+    name: 'Oracle Fusion vs SAP Joule',
+    note: 'ERP-native manufacturing AI',
+    icon: 'versus',
+  },
+  {
     href: '/compare/best-ai-sales-agents-2026',
     name: 'Best AI Sales Agents (2026)',
     note: 'Category roundup — 10 platforms',
