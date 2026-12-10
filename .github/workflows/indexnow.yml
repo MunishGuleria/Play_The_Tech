@@ -1,0 +1,24 @@
+name: indexnow
+
+# Runs automatically after Vercel finishes a Production deployment (triggered by
+# pushing to GitHub), or manually via workflow_dispatch.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  notify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+
+      - name: Submit sitemap URLs to IndexNow
+        run: node scripts/indexnow.mjs https://www.playthetech.com
