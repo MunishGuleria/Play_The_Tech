@@ -124,6 +124,12 @@ export const BROWSE = [
 
 export const COMPARISONS = [
   {
+    href: '/compare/power-automate-vs-make',
+    name: 'Power Automate vs Make',
+    note: 'Governance, RPA & AI agents',
+    icon: 'versus',
+  },
+  {
     href: '/compare/n8n-vs-zapier-ai-workflows',
     name: 'n8n vs Zapier (AI Workflows)',
     note: 'Pricing, agents & control',
