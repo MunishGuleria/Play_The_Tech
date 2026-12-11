@@ -18,7 +18,7 @@ const SLUG = 'n8n-vs-zapier-ai-workflows'
 const URL = absolute(`/compare/${SLUG}`)
 
 const TITLE = 'n8n vs Zapier for AI Workflow Automation: Pricing, Agents and Control'
-const META_TITLE = 'n8n vs Zapier for AI Workflow Automation: Pricing, Agents and Control (2026)'
+const META_TITLE = 'n8n vs Zapier: AI Workflows & Pricing (2026)'
 const META_DESCRIPTION =
   'n8n is the stronger fit for teams that need custom logic, self-hosting options and pricing based on complete workflow executions. Zapier suits business teams that prioritize a large catalogue of ready-made app connections and managed automation, but task-based billing and AI model multipliers require careful monitoring. The better choice depends on workflow complexity, ownership and usage volume.'
 
