@@ -124,6 +124,12 @@ export const BROWSE = [
 
 export const COMPARISONS = [
   {
+    href: '/compare/intercom-fin-vs-zendesk-ai-vs-salesforce-agentforce',
+    name: 'Fin vs Zendesk AI vs Agentforce',
+    note: 'Support AI pricing & TCO',
+    icon: 'versus',
+  },
+  {
     href: '/compare/power-automate-vs-make',
     name: 'Power Automate vs Make',
     note: 'Governance, RPA & AI agents',
