@@ -242,36 +242,36 @@ export default function SupportAiComparisonPage() {
 
   const software = [
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-fin`,
       name: 'Intercom Fin',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://www.intercom.com/fin',
       description:
         'AI customer support agent charging $0.99 per outcome (resolution, procedure handoff, or disqualification), compatible with Intercom or external helpdesks.',
-      publisher: { '@type': 'Organization', name: 'Fin (Salesforce)' },
+      provider: { '@type': 'Organization', name: 'Fin (Salesforce)' },
     },
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-zendesk-ai`,
       name: 'Zendesk AI',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://www.zendesk.com/service/ai/ai-agents/',
       description:
         'Zendesk Suite AI agents billing $1.50–$2.00 per LLM-verified automated resolution, plus optional $50/agent/mo Copilot.',
-      publisher: { '@type': 'Organization', name: 'Zendesk' },
+      provider: { '@type': 'Organization', name: 'Zendesk' },
     },
     agentforcePlatform
       ? softwareNode(agentforcePlatform)
       : {
-          '@type': 'SoftwareApplication',
+          '@type': 'Service',
           '@id': `${URL}#software-agentforce`,
           name: 'Salesforce Agentforce',
-          applicationCategory: 'BusinessApplication',
+          category: 'Business software (SaaS)',
           url: 'https://www.salesforce.com/agentforce/',
           description:
             'Action-metered enterprise AI agents priced at $500 per 100k Flex Credits.',
-          publisher: { '@type': 'Organization', name: 'Salesforce' },
+          provider: { '@type': 'Organization', name: 'Salesforce' },
         },
   ]
 

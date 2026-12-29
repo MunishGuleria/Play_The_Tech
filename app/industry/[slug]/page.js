@@ -1,7 +1,17 @@
 import { notFound } from 'next/navigation'
 import { getIndustry, getAllIndustries } from '../../../lib/industries.js'
 import { SITE_NAME, absolute } from '../../../lib/site.js'
-import { longDate } from '../../../lib/format.js'
+import { longDate, splitAnswer } from '../../../lib/format.js'
+import {
+  graph,
+  organizationNode,
+  websiteNode,
+  webPageNode,
+  articleNode,
+  breadcrumbNode,
+  faqNode,
+  AUTHOR_REF,
+} from '../../../lib/schema.js'
 import PostActions from '../../../components/PostActions.js'
 
 
@@ -58,36 +68,63 @@ export default async function IndustryPage({ params }) {
   const all = getAllIndustries()
   const otherIndustries = all.filter((i) => i.slug !== ind.slug)
   const url = absolute(`/industry/${ind.slug}`)
-  const updatedDate = new Date().toISOString()
+  // The date this sector's content last changed, not the build date. A
+  // new Date() here re-stamped every industry page as updated on each deploy.
+  const updatedDate = new Date(`${ind.updatedOn}T00:00:00Z`).toISOString()
+  const path = `/industry/${ind.slug}`
+  const top = ind.rankings[0]
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: ind.title,
-    description: ind.description,
-    url,
-    datePublished: '2026-08-20',
-    dateModified: updatedDate,
-    author: {
-      '@type': 'Organization',
-      name: `${SITE_NAME} Editorial Research Team`,
+  // Every answer restates facts already on this page (rankings, pricing,
+  // bottlenecks, "Skip it if"), phrased as the questions buyers ask.
+  const faq = [
+    {
+      q: `What is the best AI sales tool for ${ind.shortName}?`,
+      a: `${top.name} ranks #1 in this benchmark. ${top.winReason}`,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: absolute('/'),
+    {
+      q: `What are the biggest sales bottlenecks in ${ind.shortName}?`,
+      a: `The main bottlenecks this benchmark identifies: ${ind.bottleneck}`,
     },
-  }
+    {
+      q: `How much do AI sales tools for ${ind.shortName} cost?`,
+      a: `${ind.rankings.map((r) => `${r.name}: ${String(r.pricing).replace(/\.$/, '')}`).join('; ')}.`,
+    },
+    { q: `When should you skip ${top.name}?`, a: `Skip ${top.name} if: ${top.skipIf}` },
+  ]
+  const faqList = faq.map((f) => {
+    const [lead, rest] = splitAnswer(f.a)
+    return { ...f, a: lead, more: rest }
+  })
 
-  const crumbs = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
-      { '@type': 'ListItem', position: 2, name: 'Industry Benchmarks', item: absolute('/industry') },
-      { '@type': 'ListItem', position: 3, name: ind.shortName, item: url },
-    ],
-  }
+  const crumbList = [
+    { name: 'Home', href: '/' },
+    { name: 'Industry Benchmarks', href: '/industry' },
+    { name: ind.shortName, href: path },
+  ]
+  const breadcrumb = breadcrumbNode(path, crumbList)
+
+  const jsonLd = graph([
+    organizationNode(),
+    websiteNode(),
+    breadcrumb,
+    faqNode(path, faqList),
+    webPageNode({
+      path,
+      name: ind.title,
+      description: ind.description,
+      breadcrumbId: breadcrumb['@id'],
+      dateModified: ind.updatedOn,
+    }),
+    articleNode({
+      path,
+      headline: ind.title,
+      description: ind.description,
+      author: AUTHOR_REF(),
+      datePublished: '2026-08-20',
+      dateModified: ind.updatedOn,
+      image: absolute(`${path}/opengraph-image`),
+    }),
+  ])
 
   return (
     <>
@@ -256,6 +293,17 @@ export default async function IndustryPage({ params }) {
               </div>
             </section>
 
+            <section className="industry-section" data-reveal>
+              <h2 id="faq">Frequently asked questions</h2>
+              {faqList.map((f) => (
+                <div key={f.q} className="faq-item">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                  {f.more ? <p className="faq-more">{f.more}</p> : null}
+                </div>
+              ))}
+            </section>
+
             <section className="industry-related" data-reveal>
               <h2>Related AI Sales &amp; CRM Comparisons</h2>
               <ul className="related-links-list">
@@ -332,10 +380,6 @@ export default async function IndustryPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }}
       />
     </>
   )

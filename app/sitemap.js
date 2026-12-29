@@ -16,6 +16,9 @@ const NETSUITE_VS_INFOR = 'netsuite-next-vs-infor-velocity-suite'
 
 export const revalidate = 3600
 
+// Last content change to lib/faq-data.js (git history). Update when the FAQ changes.
+const FAQ_UPDATED = '2026-10-23'
+
 // Published posts, industry hubs, and the home page. /request stays out.
 export default async function sitemap() {
   const base = siteUrl()
@@ -27,6 +30,9 @@ export default async function sitemap() {
   ].filter(Number.isFinite)
   const newest = allDates.length ? new Date(Math.max(...allDates)) : new Date()
   const industries = getAllIndustries()
+  const industriesUpdated = new Date(
+    Math.max(...industries.map((ind) => new Date(`${ind.updatedOn}T00:00:00Z`).getTime())),
+  )
   const platforms = getAllPlatforms()
   const oct23Verified = new Date(`${VERIFIED_ON_OCT23}T00:00:00Z`)
   const erpVerified = new Date(`${VERIFIED_ON_ERP}T00:00:00Z`)
@@ -37,11 +43,13 @@ export default async function sitemap() {
 
   return [
     { url: `${base}/`, lastModified: new Date(newest), changeFrequency: 'weekly', priority: 1 },
-    { url: `${base}/industry`, lastModified: new Date(newest), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/faq`, lastModified: new Date(newest), changeFrequency: 'weekly', priority: 0.9 },
+    // Real content dates, not the newest comparison: stamping every page with
+    // the latest publish date told crawlers unchanged pages had changed.
+    { url: `${base}/industry`, lastModified: industriesUpdated, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/faq`, lastModified: new Date(`${FAQ_UPDATED}T00:00:00Z`), changeFrequency: 'weekly', priority: 0.9 },
     ...industries.map((ind) => ({
       url: `${base}/industry/${ind.slug}`,
-      lastModified: new Date(newest),
+      lastModified: new Date(`${ind.updatedOn}T00:00:00Z`),
       changeFrequency: 'weekly',
       priority: 0.9,
     })),

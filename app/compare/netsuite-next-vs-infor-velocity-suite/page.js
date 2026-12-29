@@ -220,24 +220,24 @@ export default function NetSuiteNextVsInforVelocityPage() {
 
   const software = [
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-netsuite-next`,
       name: 'NetSuite Next',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://www.netsuite.com/portal/resource/articles/erp/netsuite-next-begins-rolling-out-with-netsuite-2026-2.shtml',
       description:
         'AI-native NetSuite ERP with Ask Oracle, metered in NetSuite AI Units: 1,000 per eligible user per month of term in one shared, expiring pool.',
-      publisher: { '@type': 'Organization', name: 'Oracle NetSuite' },
+      provider: { '@type': 'Organization', name: 'Oracle NetSuite' },
     },
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-infor-velocity-suite`,
       name: 'Infor Velocity Suite',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://www.infor.com/platform/velocity-suite',
       description:
         'All-inclusive AI package for Infor CloudSuite: industry AI agents, GenAI, process mining, RPA, automations and implementation experts for one annual fee.',
-      publisher: { '@type': 'Organization', name: 'Infor' },
+      provider: { '@type': 'Organization', name: 'Infor' },
     },
   ]
 

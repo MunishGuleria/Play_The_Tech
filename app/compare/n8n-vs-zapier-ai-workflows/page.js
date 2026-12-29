@@ -212,24 +212,24 @@ export default function N8nVsZapierPage() {
 
   const software = [
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-n8n`,
       name: 'n8n',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://n8n.io',
       description:
         'Workflow automation platform featuring execution-based billing, self-hosting under the Sustainable Use License, and AI agent nodes.',
-      publisher: { '@type': 'Organization', name: 'n8n GmbH' },
+      provider: { '@type': 'Organization', name: 'n8n GmbH' },
     },
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-zapier`,
       name: 'Zapier',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://zapier.com',
       description:
         'Cloud automation platform featuring 9,000+ app connectors, task-based metering, and AI by Zapier model tiers with tool execution.',
-      publisher: { '@type': 'Organization', name: 'Zapier Inc.' },
+      provider: { '@type': 'Organization', name: 'Zapier Inc.' },
     },
   ]
 

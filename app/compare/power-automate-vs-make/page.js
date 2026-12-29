@@ -200,24 +200,24 @@ export default function PowerAutomateVsMakePage() {
 
   const software = [
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-power-automate`,
       name: 'Microsoft Power Automate',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://www.microsoft.com/en-us/power-platform/products/power-automate',
       description:
         'Enterprise cloud workflow, desktop RPA, and Copilot Studio agent orchestration platform within Microsoft Power Platform.',
-      publisher: { '@type': 'Organization', name: 'Microsoft' },
+      provider: { '@type': 'Organization', name: 'Microsoft' },
     },
     {
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       '@id': `${URL}#software-make`,
       name: 'Make',
-      applicationCategory: 'BusinessApplication',
+      category: 'Business software (SaaS)',
       url: 'https://www.make.com',
       description:
         'Visual cloud automation and AI agent platform featuring Make Grid governance, MCP tools, sub-agents, and credit-based usage pricing.',
-      publisher: { '@type': 'Organization', name: 'Make (Celonis)' },
+      provider: { '@type': 'Organization', name: 'Make (Celonis)' },
     },
   ]
 

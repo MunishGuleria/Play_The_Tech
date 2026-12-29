@@ -19,6 +19,7 @@ import {
   articleNode,
   breadcrumbNode,
   softwareNode,
+  faqNode,
   AUTHOR_REF,
 } from '../../../lib/schema.js'
 import PostActions from '../../../components/PostActions.js'
@@ -105,11 +106,30 @@ export default async function PlatformPage({ params }) {
   // canonical vendor URL, so engines can bind it to the right entity.
   const software = softwareNode(p)
 
+  // FAQ markup mirrors questions this page already answers on screen: the
+  // "What is" and "What does it cost" sections, the Implementation fact and the
+  // "Skip it if" box. Same wording, so markup and visible text never disagree.
+  const faq = [
+    { q: `What is ${p.name}?`, a: p.definition },
+    {
+      q: `What does ${p.name} cost?`,
+      a: p.pricing.model === NOT_PUBLISHED ? `${p.vendor} publishes no pricing model for ${p.name}.` : p.pricing.model,
+    },
+    // Only when the vendor publishes something: the page shows a bare
+    // "Not published" badge otherwise, and markup must match what is visible.
+    p.implementation !== NOT_PUBLISHED && {
+      q: `How long does ${p.name} take to implement?`,
+      a: p.implementation,
+    },
+    { q: `When should you skip ${p.name}?`, a: p.skipIf },
+  ].filter((f) => f && f.a)
+
   const jsonLd = graph([
     organizationNode(),
     websiteNode(),
     breadcrumb,
     software,
+    faqNode(path, faq),
     webPageNode({
       path,
       name: p.metaTitle,

@@ -138,7 +138,10 @@ export default async function ComparePage({ params }) {
   if (!post) notFound() // a real 404 status, not a 200 with an apology on it
 
   const url = absolute(`/compare/${post.slug}`)
-  const { html, opensWithHeading, headings, faq = [], alsoCited = [] } = post
+  const { html, opensWithHeading, headings, faq: rawFaq = [], alsoCited = [] } = post
+  // The markdown extractor also captured bold lines under the FAQ heading
+  // ("Sources:", a tool name) as questions. Only real questions go in FAQPage.
+  const faq = rawFaq.filter((f) => /\?\s*$/.test(f.q) && f.a)
   const related = getRelatedPosts(post)
 
   const sources = [
@@ -166,10 +169,9 @@ export default async function ComparePage({ params }) {
       { name: post.tool_1, site: post.website_1, doc: post.link_1 },
       { name: post.tool_2, site: post.website_2, doc: post.link_2 },
     ].map((t) => ({
-      '@type': 'SoftwareApplication',
+      '@type': 'Service',
       name: t.name,
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web',
+      category: 'Business software (SaaS)',
       ...(t.site ? { url: /^https?:/.test(t.site) ? t.site : `https://${t.site}` } : {}),
       ...(t.doc ? { sameAs: [t.doc] } : {}),
     })),
