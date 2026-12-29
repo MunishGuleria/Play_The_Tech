@@ -33,13 +33,11 @@ const ref = (n, title) => (
   </a>
 )
 
-// win: which column holds the stronger position on that row, if either.
 const SPEC_ROWS = [
   {
     criterion: 'Pricing model',
     ns: <>AI Units included with eligible user licences, in one shared account pool {ref(1, 'Included AI Unit allocations')}{ref(4, 'Shared pools')}</>,
     infor: <>One flat annual fee, quoted per customer {ref(8, 'Infor Velocity Suite')}</>,
-    win: 'infor',
   },
   {
     criterion: 'Published price',
@@ -50,7 +48,6 @@ const SPEC_ROWS = [
     criterion: 'Included AI per user',
     ns: <>1,000 units per eligible user per month of term; 5,000 per eligible five-user pack {ref(1, 'Included AI Unit allocations')}</>,
     infor: <>No per-user allocation; Infor states you can &ldquo;deploy unlimited AI agents&rdquo; {ref(9, 'Infor APAC')}</>,
-    win: 'infor',
   },
   {
     criterion: 'What 1,000 units buys',
@@ -66,7 +63,6 @@ const SPEC_ROWS = [
     criterion: 'When usage runs out',
     ns: <>AI features &ldquo;may be limited, reduced, suspended, or blocked&rdquo; until more units are bought; no overage invoice {ref(6, 'Expiration and additional AI Units')}</>,
     infor: <>No usage meter published; Infor states &ldquo;no surprise invoices or usage anxiety&rdquo; {ref(8, 'Infor Velocity Suite')}</>,
-    win: 'infor',
   },
   {
     criterion: 'Extra capacity',
@@ -77,25 +73,21 @@ const SPEC_ROWS = [
     criterion: 'Published usage terms',
     ns: <>Allocation, pooling, expiry and per-feature estimates all documented {ref(1, 'Included AI Unit allocations')}&ndash;{ref(6, 'Expiration and additional AI Units')}</>,
     infor: 'Scope of “unlimited” and fee boundaries not published',
-    win: 'ns',
   },
   {
     criterion: 'Implementation',
     ns: 'No AI implementation service bundled; admins switch Next on in-product',
     infor: <>Implementation experts included in the fee; forward-deployed engineers for custom use cases {ref(8, 'Infor Velocity Suite')}{ref(10, 'Infor blog')}</>,
-    win: 'infor',
   },
   {
     criterion: 'External AI connectivity',
     ns: <>NetSuite AI Connector (MCP) for outside AI tools; uses no NetSuite AI Units, but you pay your own AI provider {ref(3, 'Features that consume AI Units')}</>,
     infor: <>Claude connector inside Infor applications {ref(8, 'Infor Velocity Suite')}</>,
-    win: 'ns',
   },
   {
     criterion: 'Test environments',
     ns: <>Each sandbox gets its own pool equal to production; development accounts get 10,000 units per month of term {ref(5, 'Non-production accounts')}</>,
     infor: 'Not published',
-    win: 'ns',
   },
   {
     criterion: 'Availability',
@@ -291,13 +283,7 @@ export default function NetSuiteNextVsInforVelocityPage() {
     { id: 'sources', label: 'Sources' },
   ]
 
-  const mark = <span className="win-mark" role="img" aria-label="Stronger on this row">✓</span>
-  const cell = (row, side) => (
-    <td className={row.win === side ? 'cell win' : 'cell'}>
-      {row.win === side ? mark : null}
-      {row[side]}
-    </td>
-  )
+  const cell = (row, side) => <td className="cell">{row[side]}</td>
 
   return (
     <>
@@ -365,8 +351,7 @@ export default function NetSuiteNextVsInforVelocityPage() {
             <section className="industry-section" data-reveal>
               <h2 id="comparison-table">How do NetSuite Next and Infor Velocity Suite compare?</h2>
               <p>
-                Figures checked against vendor documentation on {longDate(verified)}. ✓ marks the
-                stronger position on each row where one exists.
+                Figures checked against vendor documentation on {longDate(verified)}.
               </p>
 
               <div className="table-wrap">
