@@ -63,9 +63,9 @@ const PRICING_MODELS = [
   {
     vendor: 'NetSuite',
     slug: 'netsuite-next',
-    model: 'Unclear — bundled or metered',
+    model: 'Included, then metered (AI Units)',
     states:
-      'No consolidated published statement; partner sources report both inclusion and AI Unit metering. Currently available for customers in the US and Canada, with additional countries coming soon in phased releases; several agentic capabilities remain in preview or early access.',
+      'Oracle\'s help center (read 29 December 2026): each eligible user licence includes 1,000 NetSuite AI Units per month of term, provisioned upfront into one shared pool that expires at term end; add-on packs of 10,000 and 25,000 units carry no published price. Currently available for customers in the US and Canada, with additional countries coming soon in phased releases.',
   },
   {
     vendor: 'SAP Joule',
@@ -195,7 +195,7 @@ const FAQ = [
   },
   {
     q: 'Is NetSuite Next included in my existing NetSuite licence?',
-    a: 'Oracle does not publish an answer clean enough to rely on. Trade and partner coverage widely reports that core AI features come with existing licences at no extra cost, and separately that some advanced modules are licensed separately or metered against AI Units. Those two claims are not reconcilable from public sources. It is a contract question, not a research question: ask Oracle in writing which named features are included in your current licence, which are metered, what the unit is, and what happens when the meter runs out.',
+    a: 'Partly. Oracle\'s help center states each eligible user licence includes 1,000 NetSuite AI Units per month of its term, provisioned upfront into one shared account pool. Features such as Ask Oracle, Narrative Insights and Text Enhance draw from that pool; when it is exhausted, access to some AI features may be limited or blocked until more units are bought. Add-on packs of 10,000 and 25,000 units have no published price, so get that price in writing before signing.',
   },
   {
     q: 'Can any ERP AI agent reach a third-party CRM like Salesforce?',
@@ -413,8 +413,13 @@ export default function ErpAiRoundupPage() {
               </p>
               <p>
                 <strong>The one most likely to be misread is NetSuite&rsquo;s.</strong> &ldquo;It is
-                included&rdquo; is repeated across partner blogs; Oracle publishes no statement clean
-                enough to rely on. That is a contract conversation, not a research finding.
+                included&rdquo; is only half the answer: Oracle includes 1,000 AI Units per eligible
+                user per month of term in one shared pool, and unused units expire at term end.
+                Research-style Ask Oracle questions can use 50 to 200 units each. The full math is in{' '}
+                <a href="/compare/netsuite-next-vs-infor-velocity-suite">
+                  NetSuite Next vs Infor Velocity Suite
+                </a>
+                .
               </p>
             </section>
 

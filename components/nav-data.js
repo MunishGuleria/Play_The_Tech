@@ -124,6 +124,12 @@ export const BROWSE = [
 
 export const COMPARISONS = [
   {
+    href: '/compare/netsuite-next-vs-infor-velocity-suite',
+    name: 'NetSuite Next vs Infor Velocity',
+    note: 'AI Units vs flat-fee ERP AI',
+    icon: 'versus',
+  },
+  {
     href: '/compare/intercom-fin-vs-zendesk-ai-vs-salesforce-agentforce',
     name: 'Fin vs Zendesk AI vs Agentforce',
     note: 'Support AI pricing & TCO',

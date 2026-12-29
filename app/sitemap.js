@@ -2,7 +2,7 @@ import { getAllPosts } from '../lib/posts.js'
 import { STATIC_COMPARISONS } from '../lib/static-comparisons.js'
 import { siteUrl } from '../lib/site.js'
 import { getAllIndustries } from '../lib/industries.js'
-import { getAllPlatforms, platformVerifiedOn, VERIFIED_ON, VERIFIED_ON_ERP, VERIFIED_ON_OCT23, VERIFIED_ON_NOV03, VERIFIED_ON_DEC11, VERIFIED_ON_DEC15 } from '../lib/platforms.js'
+import { getAllPlatforms, platformVerifiedOn, VERIFIED_ON, VERIFIED_ON_ERP, VERIFIED_ON_OCT23, VERIFIED_ON_NOV03, VERIFIED_ON_DEC11, VERIFIED_ON_DEC15, VERIFIED_ON_DEC29 } from '../lib/platforms.js'
 
 // Static routes under /compare — they take precedence over the DB-driven [slug],
 // so they never appear in the posts list and have to be listed explicitly.
@@ -12,6 +12,7 @@ const ORACLE_VS_JOULE = 'oracle-fusion-ai-agents-vs-sap-joule-manufacturing'
 const N8N_VS_ZAPIER = 'n8n-vs-zapier-ai-workflows'
 const POWER_AUTOMATE_VS_MAKE = 'power-automate-vs-make'
 const FIN_ZENDESK_AGENTFORCE = 'intercom-fin-vs-zendesk-ai-vs-salesforce-agentforce'
+const NETSUITE_VS_INFOR = 'netsuite-next-vs-infor-velocity-suite'
 
 export const revalidate = 3600
 
@@ -32,6 +33,7 @@ export default async function sitemap() {
   const nov03Verified = new Date(`${VERIFIED_ON_NOV03}T00:00:00Z`)
   const dec11Verified = new Date(`${VERIFIED_ON_DEC11}T00:00:00Z`)
   const dec15Verified = new Date(`${VERIFIED_ON_DEC15}T00:00:00Z`)
+  const dec29Verified = new Date(`${VERIFIED_ON_DEC29}T00:00:00Z`)
 
   return [
     { url: `${base}/`, lastModified: new Date(newest), changeFrequency: 'weekly', priority: 1 },
@@ -43,6 +45,12 @@ export default async function sitemap() {
       changeFrequency: 'weekly',
       priority: 0.9,
     })),
+    {
+      url: `${base}/compare/${NETSUITE_VS_INFOR}`,
+      lastModified: dec29Verified,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
     {
       url: `${base}/compare/${FIN_ZENDESK_AGENTFORCE}`,
       lastModified: dec15Verified,
