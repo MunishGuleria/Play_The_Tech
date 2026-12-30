@@ -124,6 +124,12 @@ export const BROWSE = [
 
 export const COMPARISONS = [
   {
+    href: '/compare/gpt-6-3-astra-skydive-vs-deepseek-v4-1-flash',
+    name: 'GPT-6.3 Astra vs DeepSeek V4.1',
+    note: 'Agent cost, computer use & data',
+    icon: 'versus',
+  },
+  {
     href: '/compare/netsuite-next-vs-infor-velocity-suite',
     name: 'NetSuite Next vs Infor Velocity',
     note: 'AI Units vs flat-fee ERP AI',
